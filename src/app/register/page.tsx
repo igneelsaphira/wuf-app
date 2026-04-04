@@ -20,13 +20,13 @@ export default function RegisterPage() {
     setError('');
 
     if (!name || !email || !password) {
-      setError('Complete todos los campos');
+      setError('Please fill in all fields');
       setLoading(false);
       return;
     }
 
     if (password.length < 8) {
-      setError('La contrasena debe tener al menos 8 caracteres');
+      setError('Password must be at least 8 characters');
       setLoading(false);
       return;
     }
@@ -35,7 +35,7 @@ export default function RegisterPage() {
     setLoading(false);
 
     if (!success) {
-      setError('Este email ya esta registrado');
+      setError('This email is already registered');
       return;
     }
 
@@ -119,7 +119,7 @@ export default function RegisterPage() {
 
               <div>
                 <label className="block text-sm font-medium mb-2" style={{ color: 'var(--foreground)' }}>
-                  Contrasena
+                  Password
                 </label>
                 <input
                   type="password"
@@ -161,12 +161,12 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary w-full py-3.5 text-base disabled:opacity-50 disabled:hover:transform-none"
+                className="btn-primary w-full py-3.5 text-base disabled:opacity-50"
               >
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Creando cuenta...
+                    Creating account...
                   </span>
                 ) : (
                   'Create account'

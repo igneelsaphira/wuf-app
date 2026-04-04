@@ -22,7 +22,7 @@ export default function RootLayout(
   { children }: { children: React.ReactNode }
 ) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider>
           {children}

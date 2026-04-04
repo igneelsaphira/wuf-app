@@ -19,7 +19,7 @@ export default function LoginPage() {
     setError('');
 
     if (!email || !password) {
-      setError('Complete todos los campos');
+      setError('Please fill in all fields');
       setLoading(false);
       return;
     }
@@ -28,7 +28,7 @@ export default function LoginPage() {
     setLoading(false);
 
     if (!success) {
-      setError('Email o contrasena incorrectos');
+      setError('Incorrect email or password');
       return;
     }
 
@@ -94,7 +94,7 @@ export default function LoginPage() {
 
               <div>
                 <label className="block text-sm font-medium mb-2" style={{ color: 'var(--foreground)' }}>
-                  Contrasena
+                  Password
                 </label>
                 <input
                   type="password"
@@ -118,12 +118,12 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary w-full py-3.5 text-base disabled:opacity-50 disabled:hover:transform-none"
+                className="btn-primary w-full py-3.5 text-base disabled:opacity-50"
               >
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
                     <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    Iniciando...
+                    Logging in...
                   </span>
                 ) : (
                   'Log in'

@@ -121,7 +121,7 @@ export default function DashboardPage() {
               className="px-3 py-2 text-sm rounded-xl transition-colors"
               style={{ color: 'var(--text-muted)' }}
             >
-              Cerrar sesion
+              Log out
             </button>
             <div className="flex items-center gap-2 ml-2">
               <div
@@ -131,7 +131,7 @@ export default function DashboardPage() {
                 {currentUser?.name?.[0]?.toUpperCase() || 'U'}
               </div>
               <span className="text-sm font-medium" style={{ color: 'var(--foreground)' }}>
-                {currentUser?.name || 'Usuario'}
+                {currentUser?.name || 'User'}
               </span>
             </div>
           </div>
@@ -185,7 +185,7 @@ export default function DashboardPage() {
                 className="flex-1 py-2.5 text-sm rounded-xl font-medium"
                 style={{ background: '#fef2f2', color: '#dc2626' }}
               >
-                Cerrar sesion
+                Log out
               </button>
             </div>
           </div>
@@ -198,15 +198,15 @@ export default function DashboardPage() {
           {/* Welcome */}
           <div className="mb-8 animate-fade-in-up">
             <h2 className="text-2xl md:text-3xl font-bold mb-1" style={{ color: 'var(--foreground)' }}>
-              Hola, {currentUser?.name?.split(' ')[0]} \uD83D\uDC4B
+              Hey, {currentUser?.name?.split(' ')[0]} \uD83D\uDC4B
             </h2>
-            <p style={{ color: 'var(--text-muted)' }}>Elige un personaje para comenzar una conversacion</p>
+            <p style={{ color: 'var(--text-muted)' }}>Pick a character to start a conversation</p>
           </div>
 
           {/* Characters */}
           <div className="mb-10">
             <h3 className="text-sm font-semibold uppercase tracking-wider mb-4" style={{ color: 'var(--text-muted)' }}>
-              Mis personajes
+              My characters
             </h3>
             <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 stagger-children">
               {isLoading ? (
@@ -241,7 +241,7 @@ export default function DashboardPage() {
                               className="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full"
                               style={{ background: 'var(--primary-light)', color: 'var(--primary)' }}
                             >
-                              {sceneCount} {sceneCount === 1 ? 'escena' : 'escenas'}
+                              {sceneCount} {sceneCount === 1 ? 'scene' : 'scenes'}
                             </span>
                           )}
                         </div>
@@ -272,7 +272,7 @@ export default function DashboardPage() {
             <div className="animate-fade-in-up" style={{ animationDelay: '0.2s' }}>
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <h3 className="text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
-                  Escenas recientes ({scenes.length})
+                  Recent scenes ({scenes.length})
                 </h3>
                 <div className="relative">
                   <svg
@@ -288,7 +288,7 @@ export default function DashboardPage() {
                   </svg>
                   <input
                     type="text"
-                    placeholder="Buscar escenas..."
+                    placeholder="Search scenes..."
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="input-base pl-9 py-2 text-sm"
@@ -346,7 +346,7 @@ export default function DashboardPage() {
                                 {scene.title}
                               </h4>
                               <div className="flex items-center gap-2 text-xs" style={{ color: 'var(--text-muted)' }}>
-                                <span>{scene.messages?.length || 0} mensajes</span>
+                                <span>{scene.messages?.length || 0} messages</span>
                                 <span>&middot;</span>
                                 <span>{new Date(scene.updatedAt).toLocaleDateString()}</span>
                               </div>

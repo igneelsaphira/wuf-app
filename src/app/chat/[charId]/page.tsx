@@ -107,12 +107,12 @@ export default function ChatPage({ params }: { params: Promise<{ charId: string 
       >
         <div className="text-center animate-fade-in">
           <p className="text-4xl mb-4">&#128566;</p>
-          <p className="text-lg font-medium mb-4">Personaje no encontrado</p>
+          <p className="text-lg font-medium mb-4">Character not found</p>
           <button
             onClick={() => router.push('/dashboard')}
             className="btn-primary px-6 py-2.5"
           >
-            Volver al dashboard
+            Back to dashboard
           </button>
         </div>
       </div>
@@ -196,13 +196,13 @@ export default function ChatPage({ params }: { params: Promise<{ charId: string 
                 {char.name}
               </h3>
               <p className="text-center max-w-sm" style={{ color: 'var(--text-muted)' }}>
-                {char.desc}. Inicia una conversacion para comenzar la escena.
+                {char.desc}. Start a conversation to begin the scene.
               </p>
               <div
                 className="mt-6 px-4 py-2 rounded-xl text-sm"
                 style={{ background: 'var(--surface-2)', color: 'var(--text-muted)' }}
               >
-                Escribe un mensaje para empezar...
+                Type a message to get started...
               </div>
             </div>
           )}
@@ -332,14 +332,14 @@ export default function ChatPage({ params }: { params: Promise<{ charId: string 
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={`Escribe a ${char.name}...`}
+            placeholder={`Message ${char.name}...`}
             disabled={isTyping}
             className="input-base flex-1 py-3 disabled:opacity-50"
           />
           <button
             type="submit"
             disabled={!input.trim() || isTyping}
-            className="btn-primary w-11 h-11 flex items-center justify-center shrink-0 disabled:opacity-30 disabled:hover:transform-none disabled:hover:shadow-none"
+            className="btn-primary w-11 h-11 flex items-center justify-center shrink-0 disabled:opacity-30"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />

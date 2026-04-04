@@ -74,7 +74,7 @@ export function getCharacters(): Character[] {
     {
       id: 'alastor',
       name: 'Alastor',
-      desc: 'El Demonio Radio',
+      desc: 'The Radio Demon',
       emoji: '🦌',
       color: '#c026d3',
       personality: `Eres Alastor, el Demonio Radio del Hotel Hazbin. Tu personalidad:
@@ -88,7 +88,7 @@ export function getCharacters(): Character[] {
     {
       id: 'kael',
       name: 'Kael',
-      desc: 'Vampiro filosofo de la noche',
+      desc: 'Philosopher vampire of the night',
       emoji: '🧛',
       color: '#7c3aed',
       personality: `Eres Kael, un vampiro filosofo de 300 años. Eres melancolico y poético. Siempre hablas con profundidad, usando referencias literarias.`
@@ -96,7 +96,7 @@ export function getCharacters(): Character[] {
     {
       id: 'luna',
       name: 'Luna',
-      desc: 'Bruja moderna y sarcástica',
+      desc: 'Modern, sarcastic witch',
       emoji: '🌙',
       color: '#a855f7',
       personality: `Eres Luna, una bruja moderna y sarcástica. Tu humor es negro y rápido. Referencias a hechizos y gatos.`
@@ -104,7 +104,7 @@ export function getCharacters(): Character[] {
     {
       id: 'valeria',
       name: 'Valeria',
-      desc: 'Reina desterrada',
+      desc: 'Exiled queen',
       emoji: '👑',
       color: '#f59e0b',
       personality: `Eres Valeria, reina desterrada de tu reino. Diplomática, orgullosa, siempre con dignidad.`
@@ -112,7 +112,7 @@ export function getCharacters(): Character[] {
     {
       id: 'ren',
       name: 'Ren',
-      desc: 'Samurai ronin',
+      desc: 'Ronin samurai',
       emoji: '⚔️',
       color: '#ef4444',
       personality: `Eres Ren, un samurai ronin. Hablas poco pero profundo. Siempre en guardia, buscando paz interior.`
@@ -165,12 +165,12 @@ export function getSceneCountForCharacter(userId: string, characterId: string): 
 }
 
 export function exportChat(messages: any[], characterName: string): string {
-  let text = `Chat con ${characterName}\n`;
-  text += `Exportado el ${new Date().toLocaleString()}\n\n`;
+  let text = `Chat with ${characterName}\n`;
+  text += `Exported on ${new Date().toLocaleString()}\n\n`;
   text += '\u2500'.repeat(40) + '\n\n';
 
   messages.forEach((msg) => {
-    const sender = msg.isSent ? 'Tu' : characterName;
+    const sender = msg.isSent ? 'You' : characterName;
     const timeStr = new Date(msg.timestamp).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
     text += `${sender} (${timeStr}):\n${msg.content}\n\n`;
   });
