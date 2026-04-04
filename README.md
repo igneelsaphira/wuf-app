@@ -1,4 +1,8 @@
+# WUF App
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+[![Vercel](https://img.shields.io/badge/Deploy-%E2%86%92-black?style=for-the-badge&logo=vercel&link=https://wuf-app.vercel.app)](https://wuf-app.vercel.app)
 
 ## Getting Started
 
